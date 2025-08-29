@@ -36,15 +36,15 @@ mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/ecommerce
 .catch(err => console.error('MongoDB connection error:', err));
 
 // Routes
-app.use('/api/auth', authRoutes);
-app.use('/api/products', productRoutes);
-app.use('/api/orders', orderRoutes);
-app.use('/api/users', userRoutes);
-app.use('/api/categories', categoryRoutes);
-app.use('/api/tags', tagRoutes);
-app.use('/api/coupons', couponRoutes);
-app.use('/api/cart', cartRoutes);
-app.use('/api/wishlist', wishlistRoutes);
+app.use('/v1/api/auth', authRoutes);
+app.use('/v1/api/products', productRoutes);
+app.use('/v1/api/orders', orderRoutes);
+app.use('/v1/api/users', userRoutes);
+app.use('/v1/api/categories', categoryRoutes);
+app.use('/v1/api/tags', tagRoutes);
+app.use('/v1/api/coupons', couponRoutes);
+app.use('/v1/api/cart', cartRoutes);
+app.use('/v1/api/wishlist', wishlistRoutes);
 
 // Health check
 app.get('/health', (req, res) => {

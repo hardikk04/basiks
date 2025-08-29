@@ -25,18 +25,18 @@ router.get('/:id', getCategoryById);
 // @desc    Create a category
 // @access  Private (Admin only)
 router.post('/', [
-  auth,
+  auth.admin,
   body('name', 'Name is required').not().isEmpty()
 ], createCategory);
 
 // @route   PUT /api/categories/:id
 // @desc    Update a category
 // @access  Private (Admin only)
-router.put('/:id', auth, updateCategory);
+router.put('/:id', auth.admin, updateCategory);
 
 // @route   DELETE /api/categories/:id
 // @desc    Delete a category
 // @access  Private (Admin only)
-router.delete('/:id', auth, deleteCategory);
+router.delete('/:id', auth.admin, deleteCategory);
 
 module.exports = router; 

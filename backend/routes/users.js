@@ -12,13 +12,13 @@ const router = express.Router();
 // @route   GET /api/users/profile
 // @desc    Get user profile
 // @access  Private
-router.get('/profile', auth, getUserProfile);
+router.get('/profile', auth.protect, getUserProfile);
 
 // @route   PUT /api/users/profile
 // @desc    Update user profile
 // @access  Private
 router.put('/profile', [
-  auth,
+  auth.protect,
   body('name', 'Name is required').not().isEmpty(),
   body('email', 'Please include a valid email').isEmail()
 ], updateUserProfile);
@@ -27,7 +27,7 @@ router.put('/profile', [
 // @desc    Update user password
 // @access  Private
 router.put('/password', [
-  auth,
+  auth.protect,
   body('currentPassword', 'Current password is required').exists(),
   body('newPassword', 'New password must be at least 6 characters').isLength({ min: 6 })
 ], updateUserPassword);

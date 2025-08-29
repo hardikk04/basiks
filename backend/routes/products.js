@@ -25,7 +25,7 @@ router.get('/:id', getProductById);
 // @desc    Create a product
 // @access  Private (Admin only)
 router.post('/', [
-  auth,
+  auth.admin,
   body('name', 'Name is required').not().isEmpty(),
   body('description', 'Description is required').not().isEmpty(),
   body('price', 'Price is required').isNumeric(),
@@ -36,11 +36,11 @@ router.post('/', [
 // @route   PUT /api/products/:id
 // @desc    Update a product
 // @access  Private (Admin only)
-router.put('/:id', auth, updateProduct);
+router.put('/:id', auth.admin, updateProduct);
 
 // @route   DELETE /api/products/:id
 // @desc    Delete a product
 // @access  Private (Admin only)
-router.delete('/:id', auth, deleteProduct);
+router.delete('/:id', auth.admin, deleteProduct);
 
 module.exports = router; 
